@@ -1,0 +1,73 @@
+{
+  "brand": "Quorfee",
+  "version": "1.0.0",
+  "typography": {
+    "primary": "Quicksand",
+    "mono": "JetBrains Mono",
+    "rules": {
+      "bannerPx": 3,
+      "h1Px": 2,
+      "h2Px": 1
+    }
+  },
+  "colors": {
+    "core": {
+      "black": "#000000",
+      "coffee": "#24160F",
+      "americano": "#846346",
+      "latte": "#B2997D",
+      "milky": "#CFC0AA",
+      "cream": "#EFE9E0",
+      "lightGround": "#F7F3EC",
+      "white": "#FFFFFF"
+    },
+    "highlights": {
+      "beandark": "#3B2316",
+      "beanlight": "#9E6E42",
+      "berry": "#B81F2A",
+      "leaf": "#3E6B29",
+      "stem": "#9EB635"
+    }
+  },
+  "rag": {
+    "red": "#B81F2A",
+    "amber": "#9E6E42",
+    "green": "#3E6B29",
+    "greenDark": "#9EB635"
+  },
+  "modes": {
+    "dark": {
+      "ground": "#000000",
+      "panel": "#24160F",
+      "heading": "#EFE9E0",
+      "body": "#CFC0AA",
+      "h1Rule": "#9EB635"
+    },
+    "cream": {
+      "ground": "#EFE9E0",
+      "panel": "#F7F3EC",
+      "heading": "#24160F",
+      "body": "#3B2316",
+      "h1Rule": "#3E6B29"
+    },
+    "light": {
+      "ground": "#F7F3EC",
+      "panel": "#FFFFFF",
+      "heading": "#24160F",
+      "body": "#3B2316",
+      "h1Rule": "#3E6B29"
+    }
+  },
+  "stylingPrimitives": [
+    "Rounded",
+    "Glass",
+    "Semitransparent",
+    "Fade",
+    "Rim",
+    "Steam",
+    "Rule",
+    "Pill",
+    "Lift",
+    "Float"
+  ]
+}

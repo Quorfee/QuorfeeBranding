@@ -1,0 +1,127 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Quorfee Dark",
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "720px",
+      "wideSize": "1160px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        {
+          "slug": "black",
+          "color": "#000000",
+          "name": "Black"
+        },
+        {
+          "slug": "coffee",
+          "color": "#24160F",
+          "name": "Coffee"
+        },
+        {
+          "slug": "americano",
+          "color": "#846346",
+          "name": "Americano"
+        },
+        {
+          "slug": "latte",
+          "color": "#B2997D",
+          "name": "Latte"
+        },
+        {
+          "slug": "milky",
+          "color": "#CFC0AA",
+          "name": "Milky"
+        },
+        {
+          "slug": "cream",
+          "color": "#EFE9E0",
+          "name": "Cream"
+        },
+        {
+          "slug": "white",
+          "color": "#FFFFFF",
+          "name": "White"
+        },
+        {
+          "slug": "beandark",
+          "color": "#3B2316",
+          "name": "Beandark"
+        },
+        {
+          "slug": "beanlight",
+          "color": "#9E6E42",
+          "name": "Beanlight"
+        },
+        {
+          "slug": "berry",
+          "color": "#B81F2A",
+          "name": "Berry"
+        },
+        {
+          "slug": "leaf",
+          "color": "#3E6B29",
+          "name": "Leaf"
+        },
+        {
+          "slug": "stem",
+          "color": "#9EB635",
+          "name": "Stem"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "'Quicksand', sans-serif",
+          "slug": "quicksand",
+          "name": "Quicksand"
+        },
+        {
+          "fontFamily": "'JetBrains Mono', monospace",
+          "slug": "jetbrains-mono",
+          "name": "JetBrains Mono"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#000000",
+      "text": "#CFC0AA"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--quicksand)",
+      "lineHeight": "1.65"
+    },
+    "elements": {
+      "h1": {
+        "color": {
+          "text": "#EFE9E0"
+        },
+        "border": {
+          "bottom": {
+            "color": "#9EB635",
+            "style": "solid",
+            "width": "2px"
+          }
+        }
+      },
+      "h2": {
+        "color": {
+          "text": "#EFE9E0"
+        },
+        "border": {
+          "bottom": {
+            "color": "#9E6E42",
+            "style": "solid",
+            "width": "1px"
+          }
+        }
+      }
+    }
+  }
+}

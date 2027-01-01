@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8" /><title>Quorfee Cream Mode Template</title>
+<style>
+  @page WordSection1 { size: 210mm 297mm; margin: 18mm; }
+  div.WordSection1 { page: WordSection1; }
+  body { font-family: 'Quicksand', Calibri, Arial, sans-serif; background-color: #EFE9E0; color: #3B2316; font-size: 10pt; line-height: 1.5; }
+  .banner { font-size: 22pt; font-weight: bold; color: #24160F; border-bottom: 3px solid #3E6B29; padding-bottom: 4pt; }
+  h1 { font-size: 15pt; color: #24160F; border-bottom: 2px solid #3E6B29; padding-bottom: 3pt; }
+  h2 { font-size: 11.5pt; color: #24160F; border-bottom: 1px solid #9E6E42; padding-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; background-color: #F7F3EC; }
+  th { background-color: #EAE1D4; color: #846346; padding: 7pt; border-bottom: 2px solid #846346; text-align: left; }
+  td { padding: 7pt; border: 1px solid #D8CEC0; }
+  .callout { background: #F7F3EC; border-left: 4px solid #9E6E42; padding: 9pt 12pt; margin: 10pt 0; }
+  .berry { background: #F4E2E0; border-left: 4px solid #B81F2A; padding: 9pt 12pt; margin: 10pt 0; }
+</style></head>
+<body bgcolor="#EFE9E0"><div class="WordSection1">
+  <div class="banner">Quorfee Document Title (Cream Mode)</div>
+  <p>Warm editorial Cream (#EFE9E0) stock with Soft Cream (#F7F3EC) tables and callouts.</p>
+  <h1>1. Executive Summary</h1>
+  <p>Replace this placeholder copy with your report summary.</p>
+  <div class="callout"><strong>Contextual Note:</strong> Beanlight 4px border for background context.</div>
+  <div class="berry"><strong style="color:#B81F2A;">Important Notice:</strong> Berry 4px border for critical alerts.</div>
+  <h1>2. RAG Deliverable Table</h1>
+  <table><tr><th>Deliverable</th><th>Owner</th><th>RAG Status</th></tr>
+  <tr><td><strong>Brand Token Sync</strong></td><td>Core UI</td><td style="color:#3E6B29;font-weight:bold;">Green — On Track</td></tr>
+  <tr><td><strong>Mobile Icons</strong></td><td>Mobile</td><td style="color:#9E6E42;font-weight:bold;">Amber — Watch</td></tr>
+  <tr><td><strong>Legacy Export</strong></td><td>Ops</td><td style="color:#B81F2A;font-weight:bold;">Red — Action</td></tr></table>
+</div></body></html>

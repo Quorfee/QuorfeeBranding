@@ -1,0 +1,11 @@
+/*
+Theme Name: Quorfee Light
+Author: Quorfee Studio
+Description: Official Quorfee Light WordPress Block Theme (FSE v3).
+Version: 1.0.0
+Requires at least: 6.5
+Text Domain: quorfee-light
+*/
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap');
+.is-style-quorfee-note  { border-left: 4px solid #9E6E42; background: #FFFFFF; border-radius: 14px; padding: 16px 20px; }
+.is-style-quorfee-alert { border-left: 4px solid #B81F2A; background: #FDF2F2; border-radius: 14px; padding: 16px 20px; }

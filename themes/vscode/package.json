@@ -1,0 +1,27 @@
+{
+  "name": "quorfee-themes",
+  "displayName": "Quorfee Official VS Code Themes",
+  "description": "Official Dark and Light VS Code themes built on the Quorfee Coffee & Botanical palette.",
+  "version": "1.0.0",
+  "publisher": "quorfee",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Quorfee Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/quorfee-dark-color-theme.json"
+      },
+      {
+        "label": "Quorfee Light",
+        "uiTheme": "vs",
+        "path": "./themes/quorfee-light-color-theme.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+/* Quorfee Brand-as-Code Design Tokens & 10 Named Styling Primitives v1.0 */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Core 7 Progression */
+  --quorfee-black: #000000;
+  --quorfee-coffee: #24160F;
+  --quorfee-americano: #846346;
+  --quorfee-latte: #B2997D;
+  --quorfee-milky: #CFC0AA;
+  --quorfee-cream: #EFE9E0;
+  --quorfee-white: #FFFFFF;
+
+  /* Highlights & Visuals 5 */
+  --quorfee-beandark: #3B2316;
+  --quorfee-beanlight: #9E6E42;
+  --quorfee-berry: #B81F2A;
+  --quorfee-leaf: #3E6B29;
+  --quorfee-stem: #9EB635;
+
+  /* Light Ground Step */
+  --quorfee-light-ground: #F7F3EC;
+
+  /* Typography */
+  --q-font-sans: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  --q-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 01. Rounded */
+  --q-radius-sm: 10px;
+  --q-radius-md: 16px;
+  --q-radius-lg: 22px;
+  --q-radius-pill: 999px;
+}
+
+/* Three Official Surface Modes */
+[data-mode="dark"] {
+  --q-bg: var(--quorfee-black);
+  --q-panel: var(--quorfee-coffee);
+  --q-ink-head: var(--quorfee-cream);
+  --q-ink-body: var(--quorfee-milky);
+  --q-ink-muted: var(--quorfee-latte);
+  --q-rule-h1: var(--quorfee-stem);
+  --q-rule-h2: var(--quorfee-beanlight);
+  --q-icon: var(--quorfee-beanlight);
+}
+
+[data-mode="cream"] {
+  --q-bg: var(--quorfee-cream);
+  --q-panel: var(--quorfee-light-ground);
+  --q-ink-head: var(--quorfee-coffee);
+  --q-ink-body: var(--quorfee-beandark);
+  --q-ink-muted: var(--quorfee-americano);
+  --q-rule-h1: var(--quorfee-leaf);
+  --q-rule-h2: var(--quorfee-beanlight);
+  --q-icon: var(--quorfee-beandark);
+}
+
+[data-mode="light"] {
+  --q-bg: var(--quorfee-light-ground);
+  --q-panel: var(--quorfee-white);
+  --q-ink-head: var(--quorfee-coffee);
+  --q-ink-body: var(--quorfee-beandark);
+  --q-ink-muted: var(--quorfee-americano);
+  --q-rule-h1: var(--quorfee-leaf);
+  --q-rule-h2: var(--quorfee-beanlight);
+  --q-icon: var(--quorfee-beandark);
+}
+
+/* 10 Named Styling Primitives */
+.q-rounded-sm { border-radius: var(--q-radius-sm); }
+.q-rounded-md { border-radius: var(--q-radius-md); }
+.q-rounded-lg { border-radius: var(--q-radius-lg); }
+
+.q-glass { position: relative; overflow: hidden; }
+.q-glass::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 36%, transparent 40%),
+    radial-gradient(circle at 82% 24%, rgba(255,255,255,0.18), transparent 30%);
+}
+
+.q-semitransparent {
+  background: rgba(239, 233, 224, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(239, 233, 224, 0.25);
+}
+
+.q-fade {
+  background: linear-gradient(180deg, rgba(132, 99, 70, 0.45) 0%, rgba(36, 22, 15, 0.92) 100%);
+}
+
+.q-rim {
+  border: 1px solid rgba(239, 233, 224, 0.14);
+  box-shadow: inset 0 1px 0 rgba(239, 233, 224, 0.22);
+}
+
+.q-steam {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(132, 99, 70, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 50% 100%, rgba(36, 22, 15, 0.55), transparent 75%);
+}
+
+.q-rule-banner { border-bottom: 3px solid var(--q-rule-h1, #9EB635); padding-bottom: 6px; display: inline-block; }
+.q-rule-h1     { border-bottom: 2px solid var(--q-rule-h1, #9EB635); padding-bottom: 4px; display: inline-block; }
+.q-rule-h2     { border-bottom: 1px solid #9E6E42; padding-bottom: 3px; display: inline-block; }
+
+.q-pill  { border-radius: var(--q-radius-pill); padding: 5px 12px; font-weight: 700; }
+.q-lift  { transition: transform 0.2s ease, border-color 0.2s ease; }
+.q-lift:hover { transform: translateY(-2px); border-color: #B2997D; }
+.q-float { box-shadow: 0 20px 45px rgba(0, 0, 0, 0.72); }

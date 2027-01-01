@@ -1,0 +1,11 @@
+/*
+Theme Name: Quorfee Dark
+Author: Quorfee Studio
+Description: Official Quorfee Dark WordPress Block Theme (FSE v3).
+Version: 1.0.0
+Requires at least: 6.5
+Text Domain: quorfee-dark
+*/
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap');
+.is-style-quorfee-note  { border-left: 4px solid #9E6E42; border-radius: 14px; padding: 16px 20px; }
+.is-style-quorfee-alert { border-left: 4px solid #B81F2A; background: rgba(184,31,42,0.16); border-radius: 14px; padding: 16px 20px; }

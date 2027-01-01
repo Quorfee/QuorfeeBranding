@@ -1,0 +1,12 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8" /><style>body{font-family:'Quicksand',Calibri,sans-serif;background:#EFE9E0;color:#3B2316;}table{border-collapse:collapse;}</style></head>
+<body bgcolor="#EFE9E0"><table>
+  <tr><td colspan="6" style="font-size:16pt;font-weight:bold;color:#24160F;border-bottom:3px solid #3E6B29;">Quorfee Budget &amp; RAG Tracker (Cream Mode)</td></tr>
+  <tr style="background:#E8DFD2;font-weight:bold;color:#24160F;">
+    <th style="padding:6pt;border:1px solid #C8BCAE;">Deliverable</th><th style="padding:6pt;border:1px solid #C8BCAE;">Owner</th>
+    <th style="padding:6pt;border:1px solid #C8BCAE;">Budget (£)</th><th style="padding:6pt;border:1px solid #C8BCAE;">Actual (£)</th>
+    <th style="padding:6pt;border:1px solid #C8BCAE;">Variance (£)</th><th style="padding:6pt;border:1px solid #C8BCAE;">RAG</th>
+  </tr>
+  <tr style="background:#F7F3EC;"><td style="padding:6pt;border:1px solid #D8CEC0;">Brand Token Sync</td><td style="padding:6pt;border:1px solid #D8CEC0;">Core UI</td><td style="padding:6pt;border:1px solid #D8CEC0;mso-number-format:'£#,##0.00';">4500</td><td style="padding:6pt;border:1px solid #D8CEC0;mso-number-format:'£#,##0.00';">3920</td><td style="padding:6pt;border:1px solid #D8CEC0;mso-number-format:'£#,##0.00';" x:fmla="=C3-D3">580</td><td style="color:#3E6B29;font-weight:bold;padding:6pt;border:1px solid #D8CEC0;">Green</td></tr>
+  <tr style="background:#EAE1D4;font-weight:bold;"><td colspan="2" style="padding:6pt;border-top:2px solid #24160F;">TOTAL</td><td style="padding:6pt;border-top:2px solid #24160F;mso-number-format:'£#,##0.00';" x:fmla="=SUM(C3:C3)">4500</td><td style="padding:6pt;border-top:2px solid #24160F;mso-number-format:'£#,##0.00';" x:fmla="=SUM(D3:D3)">3920</td><td style="padding:6pt;border-top:2px solid #24160F;mso-number-format:'£#,##0.00';" x:fmla="=SUM(E3:E3)">580</td><td style="padding:6pt;border-top:2px solid #24160F;">Active</td></tr>
+</table></body></html>

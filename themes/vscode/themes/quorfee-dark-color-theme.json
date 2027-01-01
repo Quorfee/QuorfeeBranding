@@ -1,0 +1,78 @@
+{
+  "name": "Quorfee Dark",
+  "type": "dark",
+  "colors": {
+    "focusBorder": "#9EB635",
+    "foreground": "#EFE9E0",
+    "titleBar.activeBackground": "#000000",
+    "activityBar.background": "#080504",
+    "activityBar.activeBorder": "#9EB635",
+    "activityBarBadge.background": "#B81F2A",
+    "sideBar.background": "#160D09",
+    "sideBar.foreground": "#CFC0AA",
+    "tab.activeBackground": "#24160F",
+    "tab.activeBorderTop": "#9EB635",
+    "editor.background": "#0E0806",
+    "editor.foreground": "#EFE9E0",
+    "editorCursor.foreground": "#9EB635",
+    "editorLineNumber.foreground": "#846346",
+    "editorLineNumber.activeForeground": "#9EB635",
+    "terminal.background": "#120B08",
+    "statusBar.background": "#24160F",
+    "statusBar.foreground": "#EFE9E0"
+  },
+  "tokenColors": [
+    {
+      "scope": [
+        "comment"
+      ],
+      "settings": {
+        "foreground": "#846346",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": [
+        "keyword",
+        "storage.type"
+      ],
+      "settings": {
+        "foreground": "#9EB635",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.function"
+      ],
+      "settings": {
+        "foreground": "#D9A066"
+      }
+    },
+    {
+      "scope": [
+        "string"
+      ],
+      "settings": {
+        "foreground": "#CFC0AA"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric"
+      ],
+      "settings": {
+        "foreground": "#E86A73"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.type"
+      ],
+      "settings": {
+        "foreground": "#EFE9E0",
+        "fontStyle": "bold"
+      }
+    }
+  ]
+}

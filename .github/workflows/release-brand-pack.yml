@@ -1,0 +1,152 @@
+name: Release Quorfee Brand Pack
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (e.g., v1.0.0)"
+        required: true
+        default: "v1.0.0"
+      release_name:
+        description: "Release title"
+        required: false
+        default: "Quorfee Brand Pack"
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/backgrounds/**"
+      - "templates/**"
+      - "themes/**"
+      - "tokens/**"
+      - "assets/icons/**"
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    # Prevent infinite loop when the bot commits back to main after moving big images
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.release_tag }}"
+            TITLE="${{ github.event.inputs.release_name }} ($TAG)"
+          else
+            TAG="brand-pack-latest"
+            TITLE="Quorfee Brand Pack (Latest Rolling Release)"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "title=$TITLE" >> "$GITHUB_OUTPUT"
+
+      - name: Stage BIG image files (MOVE) & smaller deliverables (COPY)
+        id: stage
+        run: |
+          mkdir -p release-stage/backgrounds
+          mkdir -p release-stage/archives
+
+          # ------------------------------------------------------------------
+          # 1. MOVE CANDIDATES: Big image files in assets/backgrounds/
+          # ------------------------------------------------------------------
+          shopt -s nullglob nocaseglob
+          BIG_IMAGES=(assets/backgrounds/*.{jpg,jpeg,png,webp,tif,tiff,psd})
+          if [ ${#BIG_IMAGES[@]} -gt 0 ]; then
+            echo "has_big_images=true" >> "$GITHUB_OUTPUT"
+            for img in "${BIG_IMAGES[@]}"; do
+              cp "$img" release-stage/backgrounds/
+              echo "Staged big image for MOVE: $img"
+            done
+            (cd release-stage/backgrounds && zip -r ../archives/quorfee-backgrounds-all.zip .)
+          else
+            echo "has_big_images=false" >> "$GITHUB_OUTPUT"
+            echo "No big image files found in assets/backgrounds/ to move."
+          fi
+
+          # ------------------------------------------------------------------
+          # 2. COPY CANDIDATES: Smaller templates, themes, icons & tokens
+          #    (Originals remain untouched in main for AI agents & Git clones)
+          # ------------------------------------------------------------------
+          zip -r release-stage/archives/quorfee-office-templates.zip templates/
+          zip -r release-stage/archives/quorfee-vscode-themes.zip themes/vscode/
+          zip -r release-stage/archives/quorfee-wordpress-themes.zip themes/wordpress/
+          zip -r release-stage/archives/quorfee-icons-and-tokens.zip assets/icons/ tokens/ BRAND.md AGENTS.md
+
+          # Also expose key standalone files directly in Release Artifacts
+          cp BRAND.md release-stage/
+          cp AGENTS.md release-stage/
+          cp tokens/tokens.css release-stage/
+          cp tokens/design-tokens.json release-stage/
+          cp assets/icons/quorfee-crest.svg release-stage/
+          cp assets/icons/quorfee-crest-circle.svg release-stage/
+          cp assets/icons/quorfee-crest-mono.svg release-stage/
+
+      - name: Create or update GitHub Release & upload all artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          TITLE="${{ steps.meta.outputs.title }}"
+
+          # Create release if it does not already exist
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "$TITLE" \
+              --notes "Automated Quorfee Brand Pack release. Big background images were **moved** from `main` to this release; smaller templates, themes, icons, and tokens were **copied** here for easy one-click reuse."
+          fi
+
+          # Upload copied archives & standalone small files
+          gh release upload "$TAG" release-stage/archives/*.zip --clobber
+          gh release upload "$TAG" \
+            release-stage/BRAND.md \
+            release-stage/AGENTS.md \
+            release-stage/tokens.css \
+            release-stage/design-tokens.json \
+            release-stage/quorfee-crest.svg \
+            release-stage/quorfee-crest-circle.svg \
+            release-stage/quorfee-crest-mono.svg \
+            --clobber
+
+          # Upload moved big background images individually as well
+          if [ "${{ steps.stage.outputs.has_big_images }}" = "true" ]; then
+            gh release upload "$TAG" release-stage/backgrounds/* --clobber
+          fi
+
+      - name: Complete MOVE — Remove big images from main & update RELEASE_LINKS.md
+        if: steps.stage.outputs.has_big_images == 'true'
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          REPO="${{ github.repository }}"
+
+          cat <<EOF > assets/backgrounds/RELEASE_LINKS.md
+          # Quorfee Background Images (Moved to Release Artifacts)
+
+          To keep `main` fast and lightweight for Git clones and AI coding agents, the high-resolution steaming coffee lake background images are **moved** to GitHub Release Artifacts automatically.
+
+          - **Latest Release:** https://github.com/$REPO/releases/tag/$TAG
+          - **All-in-One Backgrounds Zip:** https://github.com/$REPO/releases/download/$TAG/quorfee-backgrounds-all.zip
+
+          ## Individual Moved Files
+          EOF
+
+          shopt -s nullglob nocaseglob
+          for img in assets/backgrounds/*.{jpg,jpeg,png,webp,tif,tiff,psd}; do
+            fname=$(basename "$img")
+            echo "- `$fname`: https://github.com/$REPO/releases/download/$TAG/$fname" >> assets/backgrounds/RELEASE_LINKS.md
+            git rm "$img"
+          done
+
+          git add assets/backgrounds/RELEASE_LINKS.md
+          git config user.name "quorfee-brand-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(assets): move big background images to release $TAG [skip ci]"
+          git push origin main

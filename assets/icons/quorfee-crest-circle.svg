@@ -1,0 +1,22 @@
+<svg viewBox="0 0 108 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="qCircleBg" x1="12" y1="8" x2="96" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B2316" />
+      <stop offset="54%" stop-color="#24160F" />
+      <stop offset="100%" stop-color="#080504" />
+    </linearGradient>
+    <linearGradient id="qCircleLeafGrad" x1="57.5" y1="58.5" x2="79.5" y2="78.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9EB635" />
+      <stop offset="100%" stop-color="#3E6B29" />
+    </linearGradient>
+  </defs>
+  <!-- Outer circular emblem centered at (54, 54) -->
+  <circle cx="54" cy="54" r="54" fill="url(#qCircleBg)" />
+  <!-- Concentric Q ring centered dead-on at (54, 54) -->
+  <circle cx="54" cy="54" r="18.5" stroke="#EFE9E0" stroke-width="7.2" />
+  <!-- Botanical leaf & berry anchored cleanly to the centered Q ring -->
+  <path d="M58 60 C68 58, 77 66, 79.5 78 C67.5 78, 59 70.5, 58 60 Z" fill="url(#qCircleLeafGrad)" />
+  <path d="M61 63 C66.5 66, 71.5 70.5, 76 75" stroke="#24160F" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />
+  <circle cx="72.3" cy="56.7" r="5.2" fill="#B81F2A" />
+  <circle cx="70.7" cy="55.1" r="1.45" fill="#FFFFFF" />
+</svg>
